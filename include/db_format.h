@@ -30,8 +30,8 @@ typedef struct {
     uint64_t size;
     time_t mtime;
     uint32_t checksum;
-    uint64_t st_dev;
-    uint64_t st_ino;
+    uint64_t st_dev; // pe ce partitie e
+    uint64_t st_ino; // nr inode
     char symlink_target[MAX_PATH];
 } FileRecord;
 
