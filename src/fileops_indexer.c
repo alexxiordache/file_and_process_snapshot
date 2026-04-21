@@ -113,14 +113,14 @@ int main(int argc, char *argv[]) {
         lseek(fd, 0, SEEK_SET);
         read(fd, &header, sizeof(DBHeader));
         if (strncmp(header.magic, IDX_MAGIC, 4) != 0) {
-            fprintf(stderr, "Eroare: Fisierul nu este o bază de date index (Magic number gresit)!\n");
+            fprintf(stderr, "Eroare: Fisierul nu este o baza de date index (Magic number gresit)!\n");
             apply_lock(fd, F_UNLCK);
             close(fd);
             return 1;
         }
 
         if (header.snapshot_state == STATE_SEALED) {
-            fprintf(stderr, "Eroare: Snapshot-ul '%s' este SEALED. Nu se mai pot adăuga fisiere!\n", db_path);
+            fprintf(stderr, "Eroare: Snapshot-ul '%s' este SEALED. Nu se mai pot adauga fisiere!\n", db_path);
             apply_lock(fd, F_UNLCK);
             close(fd);
             return 1;
