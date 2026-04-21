@@ -70,7 +70,7 @@ void index_directory(const char *dir_path, int db_fd) {
         DBHeader header;
         lseek(db_fd, 0, SEEK_SET);
         read(db_fd, &header, sizeof(DBHeader));
-        header.record_count += 1;
+        header.record_count++;
         lseek(db_fd, 0, SEEK_SET);
         write(db_fd, &header, sizeof(DBHeader));
         apply_lock(db_fd, F_UNLCK);
@@ -112,8 +112,15 @@ int main(int argc, char *argv[]) {
     } else {
         lseek(fd, 0, SEEK_SET);
         read(fd, &header, sizeof(DBHeader));
-                if (strncmp(header.magic, IDX_MAGIC, 4) != 0) {
+        if (strncmp(header.magic, IDX_MAGIC, 4) != 0) {
             fprintf(stderr, "Eroare: Fisierul nu este o bază de date index (Magic number gresit)!\n");
+            apply_lock(fd, F_UNLCK);
+            close(fd);
+            return 1;
+        }
+
+        if (header.snapshot_state == STATE_SEALED) {
+            fprintf(stderr, "Eroare: Snapshot-ul '%s' este SEALED. Nu se mai pot adăuga fisiere!\n", db_path);
             apply_lock(fd, F_UNLCK);
             close(fd);
             return 1;
