@@ -3,8 +3,8 @@
 1. INTRARI APARUTE (In New, dar nu in Old):
 
 2. INTRARI DISPARUTE (In Old, dar nu in New):
-  - include/db_format.h
   - src/main_fileops_indexer.c
+  - include/db_format.h
   - src/main_db_diff.c
   - src/main_proc_snapshot.c
 

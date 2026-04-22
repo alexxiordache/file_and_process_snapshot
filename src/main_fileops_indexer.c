@@ -77,7 +77,7 @@ void index_directory(const char *dir_path, int db_fd) {
 
         if (S_ISREG(st.st_mode)) {
             record.type = 0;
-            calculate_checksum(path, record.checksum);
+            calculate_checksum(record.path, record.checksum);
         }
         else if (S_ISDIR(st.st_mode)) {
             record.type = 1;
