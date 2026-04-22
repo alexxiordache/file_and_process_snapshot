@@ -6,7 +6,7 @@
 #include <dirent.h>
 #include <ctype.h>
 #include <errno.h>
-
+#include <time.h>
 #include "../include/db_format.h"
 
 int apply_lock(int fd, short type) {
@@ -129,6 +129,8 @@ int main(int argc, char *argv[]) {
         header.snapshot_state = STATE_OPEN;
         header.active_writers = 1;
         header.record_count = 0;
+        header.snapshot_id = (uint64_t)time(NULL);
+
         
         lseek(fd, 0, SEEK_SET);
         write(fd, &header, sizeof(DBHeader));
