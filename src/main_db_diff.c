@@ -18,7 +18,7 @@ void diff_files(int fd_old, int fd_new, DBHeader *h_old, DBHeader *h_new, FILE *
 
     fprintf(out, "=== RAPORT DIFERENTE FISIERE ===\n\n");
 
-    fprintf(out, "1. INTRARI APARUTE (In New, dar nu în Old):\n");
+    fprintf(out, "1. INTRARI APARUTE (In New, dar nu in Old):\n");
     for (uint64_t i = 0; i < h_new->record_count; i++) {
         int found = 0;
         for (uint64_t j = 0; j < h_old->record_count; j++) {
@@ -117,10 +117,10 @@ int main(int argc, char *argv[]) {
     char *file_new = NULL;
     char *file_out = NULL;
 
-    for (int i = 1; i < argc; i++) {
-        if (strcmp(argv[i], "--old") == 0 && i + 1 < argc) file_old = argv[++i];
-        else if (strcmp(argv[i], "--new") == 0 && i + 1 < argc) file_new = argv[++i];
-        else if (strcmp(argv[i], "--out") == 0 && i + 1 < argc) file_out = argv[++i];
+    for (int i = 1; i < argc - 1; i++) {
+        if (strcmp(argv[i], "--old") == 0) file_old = argv[++i];
+        else if (strcmp(argv[i], "--new") == 0) file_new = argv[++i];
+        else if (strcmp(argv[i], "--out") == 0) file_out = argv[++i];
     }
 
     if (!file_old || !file_new || !file_out) {

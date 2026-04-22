@@ -6,7 +6,7 @@ echo "========================================================="
 
 echo "[*] Curatare mediu de testare (stergere baze de date si rapoarte anterioare)..."
 rm -f data/*.db
-rm -f reports/*.txt
+rm -f reports/T3_filediff.txt reports/T3_procdiff.txt
 mkdir -p data reports tmp/test_dir
 
 touch tmp/test_dir/fisier_test_1.txt tmp/test_dir/fisier_test_2.txt

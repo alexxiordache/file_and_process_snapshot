@@ -83,13 +83,25 @@ void index_directory(const char *dir_path, int db_fd) {
 }
 
 int main(int argc, char *argv[]) {
-    if (argc != 3) {
-        fprintf(stderr, "Folosire: %s <director_de_indexat> <cale_baza_de_date>\n", argv[0]);
+    if (argc != 3 && argc != 5) {
+        fprintf(stderr, "Folosire: %s --root <director_de_indexat> [--db <cale_baza_de_date>] [optional]\n", argv[0]);
         return 1;
     }
-
-    const char *target_dir = argv[1];
-    const char *db_path = argv[2];
+    const char *target_dir = ".";
+    const char *db_path = "data/index.db";
+    int has_root = 0;
+    for (int i = 1; i < argc - 1; i++) {
+        if (strcmp(argv[i], "--root") == 0) {
+            target_dir = argv[++i];
+            has_root = 1;
+        } 
+        else if (strcmp(argv[i], "--db") == 0)
+            db_path = argv[++i];
+    }
+    if(!has_root) {
+        fprintf(stderr, "Nu ati specificat argumentul --root, urmat de directorul ce va fi indexat");
+        return 1;
+    }
 
     int fd = open(db_path, O_RDWR | O_CREAT, 0644);
     if (fd == -1) {

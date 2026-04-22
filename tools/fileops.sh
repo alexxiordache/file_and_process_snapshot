@@ -6,7 +6,7 @@ CMD_NAME="${1:-none}"
 LOG_DIR="logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="${LOG_DIR}/fileops_$(date +%Y%m%d_%H%M%S).log"
-CFLAGS="-Wall -Wextra -g"
+CFLAGS="$CFLAGS -Wall -Wextra -g" # pasterz CFLAGS-urile pe care le pot primi din alte teste (build_recursive)
 
 cleanup() {
     EXIT_CODE=$?
@@ -113,7 +113,7 @@ case "$1" in
     test)
         echo "Rulare teste..."
         mkdir -p reports
-        REPORT_FILE="reports/${START_TS}_test.txt"
+        REPORT_FILE="reports/rezumat_teste.txt"
         > "$REPORT_FILE"
         
         GLOBAL_STATUS=0

@@ -1,0 +1,26 @@
+=== RAPORT DIFERENTE PROCESE ===
+
+1. PROCESE APARUTE:
+  + PID: 17999 [sleep]
+  + PID: 18000 [fileops.sh]
+  + PID: 18005 [proc_snapshot]
+
+2. PROCESE DISPARUTE:
+  - PID: 17956 [fileops.sh]
+  - PID: 17957 [fileops.sh]
+  - PID: 17958 [fileops.sh]
+  - PID: 17971 [proc_snapshot]
+  - PID: 17956 [fileops.sh]
+  - PID: 17972 [proc_snapshot]
+  - PID: 17957 [fileops.sh]
+  - PID: 17973 [proc_snapshot]
+  - PID: 17958 [fileops.sh]
+  - PID: 17971 [proc_snapshot]
+  - PID: 17972 [proc_snapshot]
+  - PID: 17973 [proc_snapshot]
+  - PID: 17956 [fileops.sh]
+  - PID: 17957 [fileops.sh]
+  - PID: 17958 [fileops.sh]
+  - PID: 17973 [proc_snapshot]
+
+3. PROCESE MODIFICATE SEMNIFICATIV (Diferență RSS > 1MB):
