@@ -48,7 +48,7 @@ void diff_files(int fd_old, int fd_new, DBHeader *h_old, DBHeader *h_new, FILE *
                 FileRecord *n = &new_records[j];
                 
                 if (o->size != n->size || o->mtime != n->mtime || o->type != n->type || 
-                    strcmp(o->symlink_target, n->symlink_target) || o->checksum != n->checksum) {
+                    strcmp(o->symlink_target, n->symlink_target) || strcmp(o->checksum, n->checksum)) {
                         fprintf(out, "  ~ %s (", o->path);
                         if (o->size != n->size) fprintf(out, "Dimensiune schimbată; ");
                         if (o->mtime != n->mtime) fprintf(out, "Timp modificat; ");

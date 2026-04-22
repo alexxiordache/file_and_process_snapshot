@@ -8,6 +8,29 @@
 #include <errno.h>
 #include "../include/db_format.h"
 
+// Functie de calcul checksum (Algoritm FNV-1a)
+void calculate_checksum(const char *filepath, char *out_hash) {
+    int fd = open(filepath, O_RDONLY);
+    if (fd < 0) {
+        snprintf(out_hash, 9, "ERR_READ");
+        return;
+    }
+
+    uint32_t hash = 2166136261u;
+    unsigned char buffer[4096];
+    ssize_t bytes_read;
+
+    while ((bytes_read = read(fd, buffer, sizeof(buffer))) > 0) {
+        for (ssize_t i = 0; i < bytes_read; i++) {
+            hash ^= buffer[i]; 
+            hash *= 16777619u;
+        }
+    }
+    close(fd);
+
+    // pune in out_hash hash-ul convertit in hexa (caracterul x) si umple cu 0-uri pana cand sunt 8 caractere 
+    snprintf(out_hash, 9, "%08x", hash);
+}
 
 int apply_lock(int fd, short type) {
     struct flock fl;
@@ -52,14 +75,27 @@ void index_directory(const char *dir_path, int db_fd) {
         record.st_dev = st.st_dev;
         record.st_ino = st.st_ino;
 
-        if (S_ISREG(st.st_mode)) record.type = 0;
-        else if (S_ISDIR(st.st_mode)) record.type = 1;
+        if (S_ISREG(st.st_mode)) {
+            record.type = 0;
+            calculate_checksum(path, record.checksum);
+        }
+        else if (S_ISDIR(st.st_mode)) {
+            record.type = 1;
+            strncpy(record.checksum, "-", 33);
+        }
         else if (S_ISLNK(st.st_mode)) {
             record.type = 2;
+            strncpy(record.checksum, "-", 33);
             readlink(full_path, record.symlink_target, MAX_PATH - 1);
         }
-        else if (S_ISFIFO(st.st_mode)) record.type = 3;
-        else record.type = 255;
+        else if (S_ISFIFO(st.st_mode)) {
+            record.type = 3;
+            strncpy(record.checksum, "-", 33);
+        }
+        else {
+            record.type = 255;
+            strncpy(record.checksum, "-", 33);
+        }
 
         apply_lock(db_fd, F_WRLCK); 
 

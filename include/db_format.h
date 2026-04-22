@@ -29,7 +29,7 @@ typedef struct {
     uint8_t type;
     uint64_t size;
     time_t mtime;
-    uint32_t checksum;
+    char checksum[9];
     uint64_t st_dev; // pe ce partitie e
     uint64_t st_ino; // nr inode
     char symlink_target[MAX_PATH];
