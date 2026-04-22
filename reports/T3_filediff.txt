@@ -1,11 +1,12 @@
 === RAPORT DIFERENTE FISIERE ===
 
 1. INTRARI APARUTE (In New, dar nu in Old):
-  + tmp/test_dir/fisier_test_1.txt
-  + tmp/test_dir/fisier_nou_test.txt
-  + tmp/test_dir/fisier_test_2.txt
 
 2. INTRARI DISPARUTE (In Old, dar nu in New):
   - include/db_format.h
+  - src/main_fileops_indexer.c
+  - src/main_db_diff.c
+  - src/main_proc_snapshot.c
 
 3. INTRARI MODIFICATE:
+  ~ tmp/test_dir/fisier_nou_test.txt (Timp modificat; )
