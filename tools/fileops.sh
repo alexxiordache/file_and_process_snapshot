@@ -1,12 +1,12 @@
 #!/bin/bash
 
-
+cd "$(dirname "$0")/.." || exit 1 # "$0" -> path-ul rulat; dirname -> calea directorului
 START_TS=$(date +%s)
 CMD_NAME="${1:-none}"
 LOG_DIR="logs"
 mkdir -p "$LOG_DIR"
 LOG_FILE="${LOG_DIR}/fileops_$(date +%Y%m%d_%H%M%S).log"
-
+CFLAGS="-Wall -Wextra -g"
 
 cleanup() {
     EXIT_CODE=$?
@@ -113,7 +113,7 @@ case "$1" in
     test)
         echo "Rulare teste..."
         mkdir -p reports
-        REPORT_FILE="reports/T2_tests.txt"
+        REPORT_FILE="reports/${START_TS}_test.txt"
         > "$REPORT_FILE"
         
         GLOBAL_STATUS=0
